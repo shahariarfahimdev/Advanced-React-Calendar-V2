@@ -1,57 +1,51 @@
-# Advanced React Calendar
+# Advanced React Calendar V2
 
-A responsive, interactive calendar built with **React, Vite, and React Router**. Browse an entire year at a glance, open a detailed month grid, and inspect individual dates.
+A responsive, dark-themed calendar built with React and Vite, featuring interactive year, month and day views.
+
+**[Live demo](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)** · **[Original version](https://github.com/shahariarfahimdev/Advanced-React-Calendar)**
 
 **Developer:** Shahariar Fahim  
 **Course:** CST 3519 — Advanced Web Client Technology, NYC College of Technology (CUNY)
 
 ## Features
 
-- **Year view:** All 12 months arranged in a responsive grid, with controls to move between years.
-- **Month view:** Larger calendar layout, previous/next month navigation, and highlighted events.
-- **Day view:** Open an individual date from the calendar.
-- **Today highlighting:** The current date and month are visually distinguished.
-- **Responsive design:** Autumn-inspired colors and layouts for desktop and smaller screens.
-- **Date utilities:** Shared date-checking logic for consistent highlighting.
+- Year view: 12 months in a responsive grid, four columns on wide screens.
+- Month view: detailed Sunday-first calendar with previous/next navigation.
+- Day view: selected date and a 24-hour visual schedule.
+- Dynamic date generation, leap-year handling and automatic month/year transitions.
+- Today button, current-date highlighting and weekend styling.
+- Reusable React components and state-driven view switching.
+- Dark interface with responsive layouts.
 
-> **Note:** The holiday/event labels currently cover selected dates in **2026**. They are not a comprehensive holiday database for other years.
+The daily schedule is display-only. Event editing, holiday labels and calendar synchronization are not implemented in V2.
 
-## Tech Stack
+## Technology
 
-- React
-- JavaScript (JSX)
-- React Router
-- Vite
-- CSS
+React 19 · JavaScript (JSX) · Vite · CSS · GitHub Pages
 
-## Run Locally
-
-You will need Node.js and npm installed.
+## Run locally
 
 ```bash
-git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar.git
-cd Advanced-React-Calendar
+git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
+cd Advanced-React-Calendar-V2
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite in your terminal (typically `http://localhost:5173/`).
+Open the URL printed by Vite. On Windows PowerShell, use `npm.cmd` if script execution is restricted.
 
-### Quality Checks
+## Build and deploy
 
 ```bash
-npm run build
 npm run lint
+npm run build
+npm run preview
+npm run deploy
 ```
 
-## Using the Calendar
+The Vite base path is `/Advanced-React-Calendar-V2/`. The deploy script publishes `dist` to the `gh-pages` branch; configure GitHub Pages to serve that branch.
 
-1. On the **year view**, click a month heading to open its detailed grid.
-2. Use the month navigation buttons to move between months.
-3. Click a date to open the individual **day view**.
-4. Use **Back to Calendar** or **Back to Full Calendar** to return.
-
-## Project Structure
+## Project structure
 
 ```text
 src/
@@ -66,28 +60,13 @@ src/
 │   ├── Header.jsx
 │   └── SmallMonth.jsx
 ├── App.jsx
-├── main.jsx
-└── index.css
-public/
-└── date-function.js
+├── App.css
+├── index.css
+└── main.jsx
 ```
-
-## Screenshots
-
-You can add screenshots of the year and month views to this README as the project evolves.
 
 ## Author
 
 **Shahariar Fahim** — Software Development student at NYC College of Technology (CUNY).
 
-GitHub: [@shahariarfahimdev](https://github.com/shahariarfahimdev)
-
----
-
-Built as a React calendar project for CST 3519.
-
-## Portfolio navigation
-
-**Featured project · Project 4 of 27.** React calendar with reusable views and routing.
-
-[Browse projects in recommended order](https://github.com/shahariarfahimdev/ShahariarFahimDev-Studio#project-index--recommended-viewing-order).
+[GitHub profile](https://github.com/shahariarfahimdev) · [Project portfolio](https://github.com/shahariarfahimdev/ShahariarFahimDev-Studio)
