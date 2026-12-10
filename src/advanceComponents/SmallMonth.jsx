@@ -1,48 +1,37 @@
-import { months, weekdays, getMonthData } from "./DateUtils";
+import { months, getMonthData } from "./DateUtils";
 
 export default function SmallMonth({
   year,
   month,
-  onSelect,
-  onDaySelect
+  onSelect
 }) {
   const days = getMonthData(year, month);
 
   return (
-    <section className="small-month">
-      <div className="small-month-header">
-        <button onClick={() => onSelect(year, month)}>
-          {months[month]}
-        </button>
+    <article className="small-month" onClick={onSelect}>
+      <h2>{months[month]}</h2>
 
-        <span>
-          {String(month + 1).padStart(2, "0")}
-        </span>
+      <div className="weekdays">
+        {["S", "M", "T", "W", "T", "F", "S"].map(
+          (day, i) => (
+            <span key={i}>{day}</span>
+          )
+        )}
       </div>
 
-      <div className="small-grid">
-        {weekdays.map(day => (
-          <span key={day} className="weekday-label">
-            {day.charAt(0)}
-          </span>
-        ))}
-
-        {days.map((item, index) => (
-          <button
-            key={index}
-            disabled={!item.currentMonth}
+      <div className="days">
+        {days.map(item => (
+          <span
+            key={item.date.toISOString()}
             className={[
-              "small-day",
-              item.weekend ? "weekend" : "",
-              item.today ? "today" : "",
-              !item.currentMonth ? "hidden" : ""
+              item.currentMonth && item.today ? "today" : "",
+              item.currentMonth && item.weekend ? "weekend" : ""
             ].join(" ")}
-            onClick={() => onDaySelect(item.date)}
           >
             {item.currentMonth ? item.day : ""}
-          </button>
+          </span>
         ))}
       </div>
-    </section>
+    </article>
   );
 }

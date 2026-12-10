@@ -1,11 +1,9 @@
 import { useState } from "react";
-
 import Header from "./advanceComponents/Header";
 import FullYear from "./advanceComponents/FullYear";
 import BigMonth from "./advanceComponents/BigMonth";
 import BigDay from "./advanceComponents/BigDay";
 import { months } from "./advanceComponents/DateUtils";
-
 import "./App.css";
 
 export default function App() {
@@ -22,9 +20,8 @@ export default function App() {
       const d = previous.getDate();
 
       if (view === "year") {
-        const lastDay = new Date(y + amount, m + 1, 0).getDate();
-
-        return new Date(y + amount, m, Math.min(d, lastDay));
+        const max = new Date(y + amount, m + 1, 0).getDate();
+        return new Date(y + amount, m, Math.min(d, max));
       }
 
       if (view === "month") {
@@ -40,13 +37,9 @@ export default function App() {
     setView("month");
   }
 
-  function selectDay(selectedDate) {
-    setDate(selectedDate);
+  function selectDay(value) {
+    setDate(value);
     setView("day");
-  }
-
-  function goToToday() {
-    setDate(new Date());
   }
 
   const title =
@@ -64,14 +57,13 @@ export default function App() {
         setView={setView}
         onPrevious={() => navigate(-1)}
         onNext={() => navigate(1)}
-        onToday={goToToday}
+        onToday={() => setDate(new Date())}
       />
 
       {view === "year" && (
         <FullYear
           year={year}
           onSelect={selectMonth}
-          onDaySelect={selectDay}
         />
       )}
 
@@ -83,14 +75,7 @@ export default function App() {
         />
       )}
 
-      {view === "day" && (
-        <BigDay date={date} />
-      )}
-
-      <footer>
-        CST 3519 · Advanced Web Client Technology
-        · Shahariar Fahim
-      </footer>
+      {view === "day" && <BigDay date={date} />}
     </main>
   );
 }

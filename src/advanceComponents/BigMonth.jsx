@@ -1,5 +1,4 @@
-import Day from "./Day";
-import { weekdays, getMonthData } from "./DateUtils";
+import { getMonthData, weekdays } from "./DateUtils";
 import "./BigMonth.css";
 
 export default function BigMonth({
@@ -11,19 +10,26 @@ export default function BigMonth({
 
   return (
     <section className="big-month">
-      <div className="big-month-grid">
+      <div className="month-weekdays">
         {weekdays.map(day => (
-          <div key={day} className="big-weekday">
-            {day}
-          </div>
+          <span key={day}>{day}</span>
         ))}
+      </div>
 
-        {days.map((item, index) => (
-          <Day
-            key={index}
-            item={item}
-            onSelect={onSelect}
-          />
+      <div className="month-grid">
+        {days.map(item => (
+          <button
+            key={item.date.toISOString()}
+            onClick={() => onSelect(item.date)}
+            className={[
+              "month-cell",
+              item.today ? "today" : "",
+              item.weekend ? "weekend" : "",
+              !item.currentMonth ? "outside" : ""
+            ].join(" ")}
+          >
+            {item.day}
+          </button>
         ))}
       </div>
     </section>

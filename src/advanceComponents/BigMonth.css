@@ -1,122 +1,57 @@
 .big-month {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid #30342e;
+  border-radius: 16px;
   overflow: hidden;
+  background: #191c18;
 }
 
-.big-month-grid {
+.month-weekdays,
+.month-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
-.big-weekday {
-  padding: 18px 5px;
+.month-weekdays span {
+  padding: 18px 4px;
   text-align: center;
-  background: var(--hover);
-  color: var(--muted);
   font-size: 13px;
-  font-weight: 600;
+  color: #aaa;
 }
 
-.day-cell {
-  min-height: 105px;
-  border: none;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.month-cell {
+  min-height: 100px;
+  padding: 15px;
   background: transparent;
-  color: var(--text);
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 12px;
-  font-size: 16px;
+  border: 1px solid #30342e;
+  color: #eee;
+  text-align: left;
+  cursor: pointer;
 }
 
-.day-cell:nth-child(7n) {
-  border-right: none;
+.month-cell:hover {
+  background: #292d26;
 }
 
-.day-cell:hover {
-  background: var(--hover);
+.month-cell.weekend {
+  color: #bf795b;
 }
 
-.day-cell.weekend {
-  color: var(--accent);
-}
-
-.day-cell.outside {
+.month-cell.outside {
   opacity: 0.3;
 }
 
-.day-cell.today {
-  background: var(--hover);
-}
-
-.day-cell.today span {
-  background: var(--accent);
+.month-cell.today {
+  background: #bf795b;
   color: white;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-
-.big-day {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 30px;
-  text-align: center;
-}
-
-.big-day-number {
-  font-size: 100px;
-  font-weight: 800;
-  color: var(--accent);
-}
-
-.today-badge {
-  display: inline-block;
-  background: var(--accent);
-  color: white;
-  padding: 6px 15px;
-  border-radius: 20px;
-  margin: 15px;
-}
-
-.daily-schedule {
-  margin-top: 30px;
-  text-align: left;
-}
-
-.hour-row {
-  display: flex;
-  min-height: 45px;
-  border-bottom: 1px solid var(--border);
-  align-items: center;
-}
-
-.hour-row span {
-  width: 70px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.hour-space {
-  flex: 1;
-  min-height: 45px;
-  border-left: 1px solid var(--border);
 }
 
 @media (max-width: 600px) {
-  .day-cell {
+  .month-cell {
     min-height: 60px;
-    padding: 5px;
+    padding: 8px;
   }
 
-  .big-weekday {
+  .month-weekdays span {
     font-size: 9px;
   }
 }

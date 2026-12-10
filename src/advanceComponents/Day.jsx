@@ -1,16 +1,13 @@
-export default function Day({ item, onSelect }) {
+export default function Day({ date, onClick }) {
+  const today =
+    date.toDateString() === new Date().toDateString();
+
   return (
     <button
-      className={[
-        "day-cell",
-        item.weekend ? "weekend" : "",
-        item.today ? "today" : "",
-        !item.currentMonth ? "outside" : ""
-      ].join(" ")}
-      onClick={() => onSelect(item.date)}
-      aria-label={item.date.toDateString()}
+      className={today ? "today" : ""}
+      onClick={() => onClick(date)}
     >
-      <span>{item.day}</span>
+      {date.getDate()}
     </button>
   );
 }

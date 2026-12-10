@@ -15,17 +15,17 @@ export function isToday(date) {
 
 export function getMonthData(year, month) {
   const first = new Date(year, month, 1);
-  const start = first.getDay();
+  const offset = first.getDay();
 
   return Array.from({ length: 42 }, (_, i) => {
-    const date = new Date(year, month, i - start + 1);
+    const date = new Date(year, month, i - offset + 1);
 
     return {
       date,
       day: date.getDate(),
-      currentMonth: date.getMonth() === first.getMonth(),
+      currentMonth: date.getMonth() === month,
       today: isToday(date),
-      weekend: date.getDay() === 0 || date.getDay() === 6
+      weekend: [0, 6].includes(date.getDay())
     };
   });
 }
@@ -38,15 +38,11 @@ export function getPreviousMonth(year, month) {
   return new Date(year, month - 1, 1);
 }
 
-export function getNextMonthBy(year, month, amount = 1) {
-  return new Date(year, month + amount, 1);
-}
-
 export function getFullYear(year) {
-  return Array.from({ length: 12 }, (_, month) => ({
+  return months.map((name, month) => ({
     year,
     month,
-    name: months[month],
+    name,
     days: getMonthData(year, month)
   }));
 }

@@ -1,20 +1,15 @@
 import SmallMonth from "./SmallMonth";
 import "./FullYear.css";
 
-export default function FullYear({
-  year,
-  onSelect,
-  onDaySelect
-}) {
+export default function FullYear({ year, onSelect }) {
   return (
-    <section className="full-year">
+    <section className="year-grid">
       {Array.from({ length: 12 }, (_, month) => (
         <SmallMonth
           key={`${year}-${month}`}
           year={year}
           month={month}
-          onSelect={onSelect}
-          onDaySelect={onDaySelect}
+          onSelect={() => onSelect(year, month)}
         />
       ))}
     </section>
