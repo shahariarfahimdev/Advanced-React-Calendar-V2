@@ -1,72 +1,117 @@
-# Advanced React Calendar V2
+﻿# Advanced React Calendar V2
 
-A responsive, dark-themed calendar built with React and Vite, featuring interactive year, month and day views.
+An interactive, autumn-themed calendar developed for CST 3519 — Advanced Web Client Technology at New York City College of Technology (CUNY).
 
-**[Live demo](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)** · **[Original version](https://github.com/shahariarfahimdev/Advanced-React-Calendar)**
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E)
+![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF)
+![Deployment](https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2/actions/workflows/deploy.yml/badge.svg)
 
-**Developer:** Shahariar Fahim  
-**Course:** CST 3519 — Advanced Web Client Technology, NYC College of Technology (CUNY)
+## Live Application
+
+[Launch Advanced React Calendar V2](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
+
+## Overview
+
+Version 2 implements a classic autumn-inspired calendar interface based on the CST 3519 instructional demonstrations, featuring cream backgrounds, serif typography, seasonal illustrations and interactive calendar navigation.
 
 ## Features
 
-- Year view: 12 months in a responsive grid, four columns on wide screens.
-- Month view: detailed Sunday-first calendar with previous/next navigation.
-- Day view: selected date and a 24-hour visual schedule.
-- Dynamic date generation, leap-year handling and automatic month/year transitions.
-- Today button, current-date highlighting and weekend styling.
-- Reusable React components and state-driven view switching.
-- Dark interface with responsive layouts.
+- Dynamic yearly calendar with 12 months
+- Interactive monthly calendar
+- Individual daily calendar view
+- Sunday-first calendar layout
+- 42-cell monthly calendar generation
+- Previous and next month navigation
+- Automatic year rollover
+- Leap-year support
+- Current date highlighting
+- Weekend highlighting
+- U.S. holiday and seasonal events
+- Monthly weekday and weekend statistics
+- Responsive layout
+- React Router navigation
+- Automated GitHub Pages deployment
 
-The daily schedule is display-only. Event editing, holiday labels and calendar synchronization are not implemented in V2.
+## Date Functions
 
-## Technology
+| Function | Purpose |
+|---|---|
+| generateMonthData() | Generates monthly calendar data |
+| getNextMonth() | Handles month navigation and year rollover |
+| getStringDate() | Formats dates as YYYY-MM-DD |
+| getEvents() | Generates holiday and calendar events |
 
-React 19 · JavaScript (JSX) · Vite · CSS · GitHub Pages
+## Technologies
 
-## Run locally
+- React
+- JavaScript ES6+
+- React Router DOM
+- HTML5
+- CSS3
+- Vite
+- ESLint
+- GitHub Actions
+- GitHub Pages
 
-```bash
-git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
-cd Advanced-React-Calendar-V2
-npm install
-npm run dev
-```
+## Project Structure
 
-Open the URL printed by Vite. On Windows PowerShell, use `npm.cmd` if script execution is restricted.
+    src/
+    ├── advanceComponents/
+    │   ├── BigDay.jsx
+    │   ├── BigMonth.jsx
+    │   ├── BigMonth.css
+    │   ├── DateUtils.js
+    │   ├── Day.jsx
+    │   ├── FullYear.jsx
+    │   ├── FullYear.css
+    │   ├── Header.jsx
+    │   ├── SmallMonth.jsx
+    │   └── SmallMonth.css
+    ├── App.jsx
+    ├── App.css
+    ├── index.css
+    └── main.jsx
 
-## Build and deploy
+## Local Installation
 
-```bash
-npm run lint
-npm run build
-npm run preview
-npm run deploy
-```
+    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
+    cd Advanced-React-Calendar-V2
+    npm install
+    npm run dev
 
-The Vite base path is `/Advanced-React-Calendar-V2/`. The deploy script publishes `dist` to the `gh-pages` branch; configure GitHub Pages to serve that branch.
+## Build and Validation
 
-## Project structure
+    npm run lint
+    npm run build
+    npm audit
 
-```text
-src/
-├── advanceComponents/
-│   ├── BigDay.jsx
-│   ├── BigMonth.jsx
-│   ├── BigMonth.css
-│   ├── DateUtils.js
-│   ├── Day.jsx
-│   ├── FullYear.jsx
-│   ├── FullYear.css
-│   ├── Header.jsx
-│   └── SmallMonth.jsx
-├── App.jsx
-├── App.css
-├── index.css
-└── main.jsx
-```
+## Deployment
 
-## Author
+GitHub Actions automatically builds and deploys the application to GitHub Pages whenever changes are pushed to the main branch.
 
-**Shahariar Fahim** — Software Development student at NYC College of Technology (CUNY).
+## Previous Version
 
-[GitHub profile](https://github.com/shahariarfahimdev) · [Project portfolio](https://github.com/shahariarfahimdev/ShahariarFahimDev-Studio)
+[Advanced React Calendar V1](https://github.com/shahariarfahimdev/Advanced-React-Calendar)
+
+V1 is maintained separately from V2.
+
+## Academic Information
+
+- Institution: New York City College of Technology (CUNY)
+- Course: CST 3519 — Advanced Web Client Technology
+- Semester: Fall 2026
+- Project: 008 React.js
+- Developer: Shahariar Fahim
+
+## Developer
+
+**Shahariar Fahim**
+
+Computer Systems Technology — Software Development
+
+[GitHub Profile](https://github.com/shahariarfahimdev)
+
+---
+
+Developed as part of the CST 3519 React.js laboratory assignment.
