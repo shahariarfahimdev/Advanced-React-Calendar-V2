@@ -1,0 +1,53 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+
+  --background: #101110;
+  --card: #191b19;
+  --border: #303430;
+  --text: #f2f2ee;
+  --muted: #92998f;
+  --accent: #b65c42;
+  --hover: #252925;
+
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
