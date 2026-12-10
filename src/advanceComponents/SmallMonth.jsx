@@ -1,37 +1,44 @@
-import { months, getMonthData } from "./DateUtils";
+import { useNavigate } from "react-router-dom";
+import { generateMonthData } from "./DateUtils";
+import "./SmallMonth.css";
 
-export default function SmallMonth({
-  year,
-  month,
-  onSelect
-}) {
-  const days = getMonthData(year, month);
+export default function SmallMonth({ year, month }) {
+  const navigate = useNavigate();
+
+  const { monthData, allDays } =
+    generateMonthData(year, month);
 
   return (
-    <article className="small-month" onClick={onSelect}>
-      <h2>{months[month]}</h2>
+    <section className="month">
+      <div className="mhead">
+        <button
+          className="mname month-link"
+          onClick={() => navigate(`/BigMonth/${year}/${month}`)}
+        >
+          {monthData.name}
+        </button>
+      </div>
 
-      <div className="weekdays">
-        {["S", "M", "T", "W", "T", "F", "S"].map(
-          (day, i) => (
-            <span key={i}>{day}</span>
-          )
-        )}
+      <div className="dow">
+        {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => (
+          <div key={i}>{day}</div>
+        ))}
       </div>
 
       <div className="days">
-        {days.map(item => (
+        {allDays.map(item => (
           <span
             key={item.date.toISOString()}
             className={[
-              item.currentMonth && item.today ? "today" : "",
-              item.currentMonth && item.weekend ? "weekend" : ""
+              "d",
+              item.currentMonth && item.weekend ? "w" : "",
+              item.currentMonth && item.today ? "today" : ""
             ].join(" ")}
           >
             {item.currentMonth ? item.day : ""}
           </span>
         ))}
       </div>
-    </article>
+    </section>
   );
 }

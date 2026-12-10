@@ -1,71 +1,85 @@
-.calendar-app {
-  max-width: 1500px;
+.wrap {
+  max-width: 1240px;
   margin: auto;
-  padding: 30px;
+  padding: 32px;
 }
 
 .calendar-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 35px;
-}
-
-.eyebrow {
-  color: #a0a396;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.title-row,
-.view-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.title-row h1 {
-  font-size: clamp(26px, 4vw, 48px);
-}
-
-button {
-  font: inherit;
-}
-
-.title-row button,
-.view-controls button {
-  background: #191c18;
-  border: 1px solid #30342e;
-  border-radius: 8px;
-  color: #eee;
-  padding: 10px 15px;
-  cursor: pointer;
-}
-
-.view-controls button.active {
-  background: #bf795b;
-  color: white;
-}
-
-.day-view {
-  background: #191c18;
-  padding: 24px;
-  border-radius: 15px;
-}
-
-.day-view h2 {
   margin-bottom: 24px;
 }
 
-.hour-row {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  min-height: 55px;
-  border-bottom: 1px solid #30342e;
+.calendar-heading {
+  display: flex;
   align-items: center;
-  color: #aaa;
+  gap: 15px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(32px, 6vw, 68px);
+  margin: 10px 0;
+}
+
+.calendar-heading span {
+  color: #c48a32;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8c4b30;
+}
+
+.nav-dot {
+  width: 27px;
+  height: 27px;
+  border: 2px solid white;
+  background: black;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nav-dot:hover {
+  background: #a34e29;
+}
+
+.leaves {
+  display: flex;
+  gap: 10px;
+}
+
+.leaves svg {
+  width: 25px;
+  height: 25px;
+}
+
+.quote {
+  color: #796958;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.month-link,
+.date-link {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+footer {
+  margin-top: 15px;
+  color: #796958;
+  font-size: 11px;
+}
+
+.year-link {
+  float: right;
+}
+
+.daily-card {
+  padding: 30px;
 }

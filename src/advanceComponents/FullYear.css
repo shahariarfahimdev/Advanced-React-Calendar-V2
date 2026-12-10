@@ -1,64 +1,23 @@
-.year-grid {
+.yearly .year {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
-.small-month {
-  background: #191c18;
-  border: 1px solid #30342e;
-  border-radius: 14px;
-  padding: 18px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.small-month:hover {
-  border-color: #bf795b;
-  transform: translateY(-2px);
-}
-
-.small-month h2 {
-  margin-bottom: 20px;
-  font-size: 19px;
-}
-
-.weekdays,
-.days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-}
-
-.weekdays {
-  color: #999;
-  font-size: 11px;
-  margin-bottom: 12px;
-}
-
-.days span {
-  padding: 9px 0;
-  font-size: 13px;
-}
-
-.weekend {
-  color: #bf795b;
-}
-
-.days .today {
-  background: #bf795b;
-  color: white;
-  border-radius: 50%;
-}
-
-@media (max-width: 950px) {
-  .year-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 900px) {
+  .yearly .year {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 500px) {
-  .year-grid {
+@media (max-width: 650px) {
+  .yearly .year {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .yearly .year {
     grid-template-columns: 1fr;
   }
 }

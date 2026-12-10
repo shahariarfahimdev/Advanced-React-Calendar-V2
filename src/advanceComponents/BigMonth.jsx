@@ -1,37 +1,76 @@
-import { getMonthData, weekdays } from "./DateUtils";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { getNextMonth } from "./DateUtils";
+import Header from "./Header";
+import Day from "./Day";
 import "./BigMonth.css";
 
-export default function BigMonth({
-  year,
-  month,
-  onSelect
-}) {
-  const days = getMonthData(year, month);
+export default function BigMonth() {
+  const navigate = useNavigate();
+  const params = useParams();
+  const now = new Date();
+
+  const result = getNextMonth({
+    year: Number(params.year ?? now.getFullYear()),
+    month: Number(params.month ?? now.getMonth())
+  });
+
+  const { monthData, allDays, year } = result;
+
+  function changeMonth(amount) {
+    const next = getNextMonth({
+      year,
+      month: monthData.month + amount
+    });
+
+    navigate(
+      `/BigMonth/${next.year}/${next.date.getMonth()}`
+    );
+  }
+
+  function selectDay(date) {
+    navigate(
+      `/BigDay/${date.getFullYear()}/${date.getMonth()}/${date.getDate()}`
+    );
+  }
 
   return (
-    <section className="big-month">
-      <div className="month-weekdays">
-        {weekdays.map(day => (
-          <span key={day}>{day}</span>
-        ))}
-      </div>
+    <main className="wrap monthly">
+      <Header
+        title={monthData.name}
+        year={year}
+        month={monthData.month}
+        monthly
+        onPrevious={() => changeMonth(-1)}
+        onNext={() => changeMonth(1)}
+      />
 
-      <div className="month-grid">
-        {days.map(item => (
-          <button
-            key={item.date.toISOString()}
-            onClick={() => onSelect(item.date)}
-            className={[
-              "month-cell",
-              item.today ? "today" : "",
-              item.weekend ? "weekend" : "",
-              !item.currentMonth ? "outside" : ""
-            ].join(" ")}
-          >
-            {item.day}
-          </button>
-        ))}
-      </div>
-    </section>
+      <section className="card">
+        <div className="dow">
+          {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(day => (
+            <div key={day}>{day}</div>
+          ))}
+        </div>
+
+        <div className="grid">
+          {allDays.map(item => (
+            <Day
+              key={item.date.toISOString()}
+              item={item}
+              onSelect={selectDay}
+            />
+          ))}
+        </div>
+      </section>
+
+      <footer>
+        U.S. dates shown: {monthData.totalDays} days ·
+        {" "}{monthData.weekdays} weekdays ·
+        {" "}{monthData.weekendDays} weekend days
+
+        <Link className="year-link" to="/">
+          Full Year
+        </Link>
+      </footer>
+    </main>
   );
 }
