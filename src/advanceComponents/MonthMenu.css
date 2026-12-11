@@ -1,0 +1,67 @@
+#month-menu {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+
+    width: 100%;
+    max-width: 560px;
+
+    margin: 12px 0 16px auto;
+}
+
+#month-menu > div {
+    padding: 5px 3px;
+
+    border: 1px solid #b77b59;
+    background: #f8f1e5;
+    color: #955334;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+#month-menu > div:hover {
+    background: #e7d2b7;
+}
+
+#month-menu > div.-selected {
+    background: #a45c37;
+    color: white;
+    border-color: #a45c37;
+}
+
+#month-menu > div.today-button {
+    grid-column: 1;
+    grid-row: 3;
+
+    background: #f8f1e5;
+    color: #955334;
+}
+
+#month-menu > div.today-button:hover {
+    background: #a45c37;
+    color: white;
+}
+
+#month-menu > div:focus-visible {
+    outline: 2px solid #a45c37;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    #month-menu {
+        max-width: 100%;
+        gap: 3px;
+    }
+
+    #month-menu > div {
+        font-size: 9px;
+        padding: 6px 1px;
+    }
+}

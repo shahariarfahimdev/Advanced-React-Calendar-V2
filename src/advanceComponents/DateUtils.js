@@ -1,141 +1,193 @@
 export const MONTHS = [
-  "January", "February", "March", "April",
-  "May", "June", "July", "August",
-  "September", "October", "November", "December"
+    "January", "February", "March",
+    "April", "May", "June",
+    "July", "August", "September",
+    "October", "November", "December"
 ];
 
-export function getStringDate(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+export const WEEKDAYS = [
+    "Sunday", "Monday", "Tuesday",
+    "Wednesday", "Thursday", "Friday", "Saturday"
+];
 
-  return `${year}-${month}-${day}`;
+export function formatDate(date) {
+    return `${date.getFullYear()}-${String(
+        date.getMonth() + 1
+    ).padStart(2, "0")}-${String(
+        date.getDate()
+    ).padStart(2, "0")}`;
+}
+
+export function isToday(year, month, day) {
+    const today = new Date();
+
+    return Number(year) === today.getFullYear()
+        && Number(month) === today.getMonth()
+        && Number(day) === today.getDate();
+}
+
+export function getHoliday(year, month, day) {
+    const weekday = new Date(year, month, day).getDay();
+
+    if (month === 0 && day === 1)
+        return "New Year's Day";
+
+    if (month === 0 && weekday === 1 && day >= 15 && day <= 21)
+        return "Martin Luther King Jr. Day";
+
+    if (month === 1 && day === 14)
+        return "Valentine's Day";
+
+    if (month === 1 && weekday === 1 && day >= 15 && day <= 21)
+        return "Presidents' Day";
+
+    if (month === 4 && weekday === 1 && day >= 25)
+        return "Memorial Day";
+
+    if (month === 5 && day === 19)
+        return "Juneteenth";
+
+    if (month === 6 && day === 4)
+        return "Independence Day";
+
+    if (month === 8 && weekday === 1 && day <= 7)
+        return "Labor Day";
+
+    if (month === 9 && weekday === 1 && day >= 8 && day <= 14)
+        return "Columbus Day";
+
+    if (month === 9 && day === 31)
+        return "Halloween";
+
+    if (month === 10 && day === 11)
+        return "Veterans Day";
+
+    if (month === 10 && weekday === 4 && day >= 22 && day <= 28)
+        return "Thanksgiving Day";
+
+    if (month === 10 && weekday === 5 && day >= 23 && day <= 29)
+        return "Black Friday";
+
+    if (month === 11 && day === 25)
+        return "Christmas Day";
+
+    if (month === 11 && day === 31)
+        return "New Year's Eve";
+
+    return "";
+}
+
+export function getEvents(year, month, day) {
+    if (year instanceof Date) {
+        const date = year;
+
+        year = date.getFullYear();
+        month = date.getMonth();
+        day = date.getDate();
+    }
+
+    const holiday = getHoliday(year, month, day);
+
+    return holiday ? [holiday] : [];
 }
 
 export function generateMonthData(
-  year = new Date().getFullYear(),
-  month = new Date().getMonth()
+    year = new Date().getFullYear(),
+    month = new Date().getMonth()
 ) {
-  const date = new Date(year, month, 1);
+    const date = new Date(year, month, 1);
 
-  year = date.getFullYear();
-  month = date.getMonth();
+    year = date.getFullYear();
+    month = date.getMonth();
 
-  const today = getStringDate();
-  const firstDay = date.getDay();
-  const totalDays = new Date(year, month + 1, 0).getDate();
+    const firstDay = date.getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-  const allDays = Array.from({ length: 42 }, (_, index) => {
-    const current = new Date(year, month, index - firstDay + 1);
+    const allDays = [];
+
+    let weekdays = 0;
+    let weekendDays = 0;
+
+    for (let i = 0; i < 42; i++) {
+        const currentDate = new Date(
+            year,
+            month,
+            i - firstDay + 1
+        );
+
+        const currentMonth = currentDate.getMonth() === month;
+
+        const weekend =
+            currentDate.getDay() === 0 ||
+            currentDate.getDay() === 6;
+
+        const day = currentDate.getDate();
+
+        if (currentMonth) {
+            weekend ? weekendDays++ : weekdays++;
+        }
+
+        allDays.push({
+            date: currentDate,
+            day,
+            year: currentDate.getFullYear(),
+            month: currentDate.getMonth(),
+            currentMonth,
+            weekend,
+            today: isToday(
+                currentDate.getFullYear(),
+                currentDate.getMonth(),
+                day
+            ),
+            holiday: getHoliday(
+                currentDate.getFullYear(),
+                currentDate.getMonth(),
+                day
+            )
+        });
+    }
 
     return {
-      date: current,
-      day: current.getDate(),
-      month: current.getMonth(),
-      year: current.getFullYear(),
-      currentMonth: current.getMonth() === month,
-      weekend: current.getDay() === 0 || current.getDay() === 6,
-      today: getStringDate(current) === today
+        monthData: {
+            name: MONTHS[month],
+            month,
+            year,
+            firstDay,
+            daysInMonth,
+            totalDays: daysInMonth,
+            weekdays,
+            weekendDays
+        },
+        allDays,
+        year,
+        month,
+        today: formatDate(new Date()),
+        date
     };
-  });
-
-  const weekendDays = allDays.filter(
-    day => day.currentMonth && day.weekend
-  ).length;
-
-  return {
-    monthData: {
-      name: MONTHS[month],
-      month,
-      year,
-      firstDay,
-      totalDays,
-      weekendDays,
-      weekdays: totalDays - weekendDays
-    },
-    allDays,
-    year,
-    today,
-    date
-  };
 }
 
 export function getNextMonth(config = {}) {
-  const now = new Date();
+    const now = new Date();
 
-  const year = config.year ?? now.getFullYear();
-  const month = config.month ?? now.getMonth();
-
-  return generateMonthData(year, month);
+    return generateMonthData(
+        config.year ?? now.getFullYear(),
+        config.month ?? now.getMonth()
+    );
 }
 
-export function getEvents(date) {
-  const month = date.getMonth();
-  const day = date.getDate();
-  const weekday = date.getDay();
+export function getPreviousMonth(config = {}) {
+    const now = new Date();
 
-  const events = [];
+    return generateMonthData(
+        config.year ?? now.getFullYear(),
+        (config.month ?? now.getMonth()) - 1
+    );
+}
 
-  const add = (name, type = "holiday") =>
-    events.push({ name, type });
-
-  if (month === 0 && day === 1)
-    add("New Year's Day");
-
-  if (month === 0 && weekday === 1 && day >= 15 && day <= 21)
-    add("Martin Luther King Jr. Day");
-
-  if (month === 1 && day === 14)
-    add("Valentine's Day", "other");
-
-  if (month === 1 && weekday === 1 && day >= 15 && day <= 21)
-    add("Presidents' Day");
-
-  if (month === 4 && weekday === 1 && day >= 25)
-    add("Memorial Day");
-
-  if (month === 5 && day === 19)
-    add("Juneteenth");
-
-  if (month === 6 && day === 4)
-    add("Independence Day");
-
-  if (month === 8 && weekday === 1 && day <= 7)
-    add("Labor Day");
-
-  if (month === 9 && day === 31)
-    add("Halloween", "other");
-
-  if (month === 10 && weekday === 0 && day <= 7)
-    add("Daylight Saving Time ends", "other");
-
-  if (month === 10 && weekday === 2 && day >= 2 && day <= 8)
-    add("Election Day", "civic");
-
-  if (month === 10 && day === 11)
-    add("Veterans Day");
-
-  if (month === 10 && weekday === 4 && day >= 22 && day <= 28)
-    add("Thanksgiving Day", "big");
-
-  if (month === 10 && weekday === 5 && day >= 23 && day <= 29)
-    add("Black Friday", "other");
-
-  if (weekday === 1) {
-    const previousThursday = new Date(date);
-    previousThursday.setDate(day - 4);
-
-    if (
-      previousThursday.getMonth() === 10 &&
-      previousThursday.getDate() >= 22 &&
-      previousThursday.getDate() <= 28
-    ) {
-      add("Cyber Monday", "other");
-    }
-  }
-
-  if (month === 11 && day === 25)
-    add("Christmas Day");
-
-  return events;
+export function generateYearData(
+    year = new Date().getFullYear()
+) {
+    return MONTHS.map((_, month) =>
+        generateMonthData(year, month)
+    );
 }

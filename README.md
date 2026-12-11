@@ -1,46 +1,30 @@
-﻿# Advanced React Calendar V2
-
-An interactive, autumn-themed calendar developed for CST 3519 — Advanced Web Client Technology at New York City College of Technology (CUNY).
+﻿# Advanced React Calendar V3
 
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E)
 ![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF)
-![Deployment](https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2/actions/workflows/deploy.yml/badge.svg)
+![Version](https://img.shields.io/badge/Version-3.0.0-success)
+
+An interactive, autumn-inspired React calendar developed by Shahariar Fahim for CST 3519 at CUNY City Tech.
 
 ## Live Application
 
-[Launch Advanced React Calendar V2](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
-
-## Overview
-
-Version 2 implements a classic autumn-inspired calendar interface based on the CST 3519 instructional demonstrations, featuring cream backgrounds, serif typography, seasonal illustrations and interactive calendar navigation.
+[Launch Advanced React Calendar V3](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V3/)
 
 ## Features
 
-- Dynamic yearly calendar with 12 months
-- Interactive monthly calendar
-- Individual daily calendar view
-- Sunday-first calendar layout
-- 42-cell monthly calendar generation
-- Previous and next month navigation
-- Automatic year rollover
-- Leap-year support
-- Current date highlighting
-- Weekend highlighting
-- U.S. holiday and seasonal events
+- Dynamic yearly, monthly and daily calendar views
+- Interactive 12-month selection menu
+- Today navigation and current-date highlighting
+- Dynamic month index
 - Monthly weekday and weekend statistics
-- Responsive layout
+- Leap-year calculations
+- Automatic year rollover
+- U.S. holidays and seasonal events
+- Sunday-first calendar layout
+- Responsive autumn-inspired interface
 - React Router navigation
-- Automated GitHub Pages deployment
-
-## Date Functions
-
-| Function | Purpose |
-|---|---|
-| generateMonthData() | Generates monthly calendar data |
-| getNextMonth() | Handles month navigation and year rollover |
-| getStringDate() | Formats dates as YYYY-MM-DD |
-| getEvents() | Generates holiday and calendar events |
+- GitHub Pages deployment
 
 ## Technologies
 
@@ -52,13 +36,13 @@ Version 2 implements a classic autumn-inspired calendar interface based on the C
 - Vite
 - ESLint
 - GitHub Actions
-- GitHub Pages
 
 ## Project Structure
 
     src/
     ├── advanceComponents/
     │   ├── BigDay.jsx
+    │   ├── BigDay.css
     │   ├── BigMonth.jsx
     │   ├── BigMonth.css
     │   ├── DateUtils.js
@@ -66,6 +50,8 @@ Version 2 implements a classic autumn-inspired calendar interface based on the C
     │   ├── FullYear.jsx
     │   ├── FullYear.css
     │   ├── Header.jsx
+    │   ├── MonthMenu.jsx
+    │   ├── MonthMenu.css
     │   ├── SmallMonth.jsx
     │   └── SmallMonth.css
     ├── App.jsx
@@ -75,43 +61,36 @@ Version 2 implements a classic autumn-inspired calendar interface based on the C
 
 ## Local Installation
 
-    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
-    cd Advanced-React-Calendar-V2
+    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V3.git
+    cd Advanced-React-Calendar-V3
     npm install
     npm run dev
 
-## Build and Validation
+## Validation
 
     npm run lint
     npm run build
-    npm audit
 
-## Deployment
+## Version History
 
-GitHub Actions automatically builds and deploys the application to GitHub Pages whenever changes are pushed to the main branch.
+- V1: Original calendar implementation
+- V2: Advanced React calendar
+- V3: Final enhanced calendar with Today navigation, MonthMenu and improved date handling
 
-## Previous Version
-
-[Advanced React Calendar V1](https://github.com/shahariarfahimdev/Advanced-React-Calendar)
-
-V1 is maintained separately from V2.
+[Original V1 Repository](https://github.com/shahariarfahimdev/Advanced-React-Calendar)
 
 ## Academic Information
 
 - Institution: New York City College of Technology (CUNY)
-- Course: CST 3519 — Advanced Web Client Technology
+- Course: CST 3519 - Advanced Web Client Technology
 - Semester: Fall 2026
-- Project: 008 React.js
+- Project: Final Exam Calendar
 - Developer: Shahariar Fahim
 
 ## Developer
 
 **Shahariar Fahim**
 
-Computer Systems Technology — Software Development
+Computer Systems Technology | Software Development
 
 [GitHub Profile](https://github.com/shahariarfahimdev)
-
----
-
-Developed as part of the CST 3519 React.js laboratory assignment.

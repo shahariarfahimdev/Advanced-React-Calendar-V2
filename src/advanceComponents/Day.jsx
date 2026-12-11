@@ -1,39 +1,36 @@
-import { getEvents } from "./DateUtils";
+import { Link } from "react-router-dom";
 
-export default function Day({ item, onSelect }) {
-  if (!item.currentMonth) {
-    return <div className="cell empty" />;
-  }
+export default function Day({ data }) {
+    if (!data.currentMonth) {
+        return <div className="month-cell empty-cell" />;
+    }
 
-  const events = getEvents(item.date);
+    const classes = [
+        "month-cell",
+        data.weekend ? "weekend-cell" : "",
+        data.today ? "today-cell" : ""
+    ].filter(Boolean).join(" ");
 
-  return (
-    <div
-      className={[
-        "cell",
-        item.weekend ? "weekend" : "",
-        item.today ? "big-today" : ""
-      ].join(" ")}
-    >
-      <button
-        className="num date-link"
-        onClick={() => onSelect(item.date)}
-      >
-        {item.day}
-      </button>
-
-      {item.today && (
-        <span className="today-label">TODAY</span>
-      )}
-
-      {events.map(event => (
-        <div
-          key={event.name}
-          className={`tag t-${event.type}`}
+    return (
+        <Link
+            className={classes}
+            to={`/BigDay/${data.year}/${data.month}/${data.day}`}
         >
-          {event.name}
-        </div>
-      ))}
-    </div>
-  );
+            <span className="day-number">
+                {data.day}
+            </span>
+
+            {data.today && (
+                <span className="today-label">
+                    TODAY
+                </span>
+            )}
+
+            {data.holiday && (
+                <span className="holiday-label">
+                    {data.holiday}
+                </span>
+            )}
+        </Link>
+    );
 }

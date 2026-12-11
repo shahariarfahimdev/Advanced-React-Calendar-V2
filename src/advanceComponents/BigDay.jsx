@@ -1,59 +1,134 @@
-import { Link, useParams, useNavigate } from "react-router-dom";
-import { MONTHS, getEvents } from "./DateUtils";
+import { Link, useParams } from "react-router-dom";
+
+import {
+    MONTHS,
+    WEEKDAYS,
+    getEvents,
+    isToday
+} from "./DateUtils";
+
 import Header from "./Header";
+import "./BigDay.css";
 
 export default function BigDay() {
-  const { year, month, day } = useParams();
-  const navigate = useNavigate();
+    const params = useParams();
+    const now = new Date();
 
-  const date = new Date(
-    Number(year),
-    Number(month),
-    Number(day)
-  );
+    const year = Number(params.year ?? now.getFullYear());
+    const month = Number(params.month ?? now.getMonth());
+    const day = Number(params.day ?? now.getDate());
 
-  const events = getEvents(date);
+    const date = new Date(year, month, day);
 
-  function changeDay(amount) {
-    const next = new Date(date);
-    next.setDate(next.getDate() + amount);
+    const previous = new Date(year, month, day - 1);
+    const next = new Date(year, month, day + 1);
 
-    navigate(
-      `/BigDay/${next.getFullYear()}/${next.getMonth()}/${next.getDate()}`
+    const events = getEvents(year, month, day);
+    const today = isToday(year, month, day);
+
+    function dayPath(value) {
+        return `/BigDay/${value.getFullYear()}/${value.getMonth()}/${value.getDate()}`;
+    }
+
+    return (
+        <main className="daily-page">
+
+            <Header
+                label="DAILY CALENDAR | DEVELOPER: SHAHARIAR FAHIM"
+                title={`${MONTHS[month]} ${day},`}
+                year={year}
+                previous={dayPath(previous)}
+                next={dayPath(next)}
+            />
+
+            <section className="daily-card">
+
+                <div className="daily-date-panel">
+
+                    <span className="daily-weekday">
+                        {WEEKDAYS[date.getDay()]}
+                    </span>
+
+                    <span className="daily-month">
+                        {MONTHS[month]}
+                    </span>
+
+                    <strong className="daily-number">
+                        {day}
+                    </strong>
+
+                    <span className="daily-year">
+                        {year}
+                    </span>
+
+                    {today && (
+                        <span className="daily-today">
+                            TODAY
+                        </span>
+                    )}
+
+                </div>
+
+                <div className="daily-events">
+
+                    <h2>Events & Holidays</h2>
+
+                    {events.length > 0 ? (
+                        events.map(event => (
+                            <div
+                                className="daily-event"
+                                key={event}
+                            >
+                                {event}
+                            </div>
+                        ))
+                    ) : (
+                        <p>No scheduled events.</p>
+                    )}
+
+                </div>
+
+            </section>
+
+            <nav className="daily-navigation">
+
+                <Link
+                    className="calendar-button"
+                    to={dayPath(previous)}
+                >
+                    ← Previous Day
+                </Link>
+
+                <Link
+                    className="calendar-button"
+                    to={`/BigMonth/${year}/${month}`}
+                >
+                    Monthly Calendar
+                </Link>
+
+                <Link
+                    className="calendar-button"
+                    to={`/FullYear/${year}`}
+                >
+                    Full Year
+                </Link>
+
+                <Link
+                    className="calendar-button"
+                    to={dayPath(now)}
+                >
+                    Today
+                </Link>
+
+                <Link
+                    className="calendar-button"
+                    to={dayPath(next)}
+                >
+                    Next Day →
+                </Link>
+
+            </nav>
+
+        </main>
     );
-  }
-
-  return (
-    <main className="wrap monthly">
-      <Header
-        title={`${MONTHS[date.getMonth()]} ${date.getDate()}`}
-        year={date.getFullYear()}
-        monthly
-        onPrevious={() => changeDay(-1)}
-        onNext={() => changeDay(1)}
-      />
-
-      <section className="card daily-card">
-        <h2>
-          {date.toLocaleDateString("en-US", {
-            weekday: "long"
-          })}
-        </h2>
-
-        {events.length ? (
-          events.map(event => (
-            <p key={event.name} className="tag">
-              {event.name}
-            </p>
-          ))
-        ) : (
-          <p>No calendar events.</p>
-        )}
-
-        <Link to={`/BigMonth/${year}/${month}`}>
-          Return to Month
-        </Link>
-      </section>
-    </main>
-  );
 }

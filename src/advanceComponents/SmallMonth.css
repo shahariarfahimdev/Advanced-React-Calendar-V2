@@ -1,56 +1,83 @@
-.yearly .month {
-  overflow: hidden;
-  border: 1px solid #dfd4c3;
-  border-radius: 10px;
-  background: #fcf8ef;
-  box-shadow: 0 4px 12px #3827190a;
+.small-month {
+    background: #faf7ed;
+
+    border: 1px solid #d7ccb8;
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px rgba(90, 65, 30, 0.04);
 }
 
-.yearly .mhead {
-  padding: 12px;
-  text-align: center;
+.small-month-title {
+    display: block;
+
+    padding: 12px 6px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #211b13;
+    text-align: center;
+    text-decoration: none;
 }
 
-.yearly .mname {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 800;
-  font-size: 20px;
+.small-month-title:hover {
+    background: #eee2cc;
+    color: #a45c37;
 }
 
-.yearly .dow,
-.yearly .days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
+.small-month-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    background: #eee6d6;
+
+    padding: 7px 8px;
+
+    font-size: 9px;
+    color: #897c68;
+    text-align: center;
 }
 
-.yearly .dow {
-  background: #f2e8d8;
-  color: #866f58;
-  font-size: 10px;
-  padding: 7px;
+.small-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 3px;
+    padding: 10px;
 }
 
-.yearly .days {
-  padding: 8px;
+.small-day {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    font-size: 11px;
+    color: #211b13;
+
+    border-radius: 50%;
+
+    text-decoration: none;
 }
 
-.yearly .d {
-  display: grid;
-  place-items: center;
-  min-height: 25px;
-  font-size: 11px;
+.small-weekend {
+    color: #a45c37;
 }
 
-.yearly .d.w {
-  color: #a45c42;
+.small-day:hover {
+    background: #e8d6ba;
 }
 
-.yearly .d.today {
-  color: white;
-  background: black;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  margin: auto;
+.small-today {
+    background: #211b13;
+    color: white;
+}
+
+.small-today:hover {
+    background: #a45c37;
 }

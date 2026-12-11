@@ -1,35 +1,82 @@
-import { useState } from "react";
+import {
+    Link,
+    useNavigate,
+    useParams
+} from "react-router-dom";
+
 import Header from "./Header";
 import SmallMonth from "./SmallMonth";
+import { MONTHS } from "./DateUtils";
+
 import "./FullYear.css";
 
 export default function FullYear() {
-  const [year, setYear] = useState(
-    new Date().getFullYear()
-  );
+    const { year: selectedYear } = useParams();
+    const navigate = useNavigate();
 
-  return (
-    <main className="wrap yearly">
-      <Header
-        title="Calendar"
-        year={year}
-        onPrevious={() => setYear(y => y - 1)}
-        onNext={() => setYear(y => y + 1)}
-      />
+    const today = new Date();
 
-      <section className="year">
-        {Array.from({ length: 12 }, (_, month) => (
-          <SmallMonth
-            key={`${year}-${month}`}
-            year={year}
-            month={month}
-          />
-        ))}
-      </section>
+    const year = Number(
+        selectedYear ?? today.getFullYear()
+    );
 
-      <footer>
-        Developer: Shahariar Fahim | CST 3519
-      </footer>
-    </main>
-  );
+    const years = Array.from(
+        { length: 8 },
+        (_, index) => 2023 + index
+    );
+
+    return (
+        <main className="year-page">
+
+            <Header
+                label="YEAR AT A GLANCE | DEVELOPER: SHAHARIAR FAHIM"
+                title="Calendar"
+                year={year}
+                previous={`/FullYear/${year - 1}`}
+                next={`/FullYear/${year + 1}`}
+            />
+
+            <div className="year-toolbar">
+
+                <div className="year-options">
+                    {years.map(value => (
+                        <button
+                            key={value}
+                            className={
+                                year === value ? "active-year" : ""
+                            }
+                            onClick={() =>
+                                navigate(`/FullYear/${value}`)
+                            }
+                        >
+                            {value}
+                        </button>
+                    ))}
+                </div>
+
+                <Link
+                    className="calendar-button"
+                    to={`/BigMonth/${today.getFullYear()}/${today.getMonth()}`}
+                >
+                    Today
+                </Link>
+
+            </div>
+
+            <section className="year-grid">
+                {MONTHS.map((_, month) => (
+                    <SmallMonth
+                        key={month}
+                        year={year}
+                        month={month}
+                    />
+                ))}
+            </section>
+
+            <footer className="year-footer">
+                Developer: Shahariar Fahim | CST 3519
+            </footer>
+
+        </main>
+    );
 }

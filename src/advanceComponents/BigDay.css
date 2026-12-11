@@ -1,0 +1,130 @@
+.daily-page {
+    width: min(1000px, 94%);
+    margin: 36px auto;
+}
+
+.daily-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+
+    min-height: 380px;
+    margin-top: 30px;
+
+    background: #faf7ed;
+
+    border: 1px solid #d7ccb8;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(90, 65, 30, 0.07);
+}
+
+.daily-date-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+
+    background: #eae0cd;
+    border-right: 1px solid #d7ccb8;
+}
+
+.daily-weekday {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    color: #955334;
+}
+
+.daily-month {
+    margin-top: 20px;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: #897c68;
+}
+
+.daily-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 110px;
+    line-height: 1.2;
+
+    color: #211b13;
+}
+
+.daily-year {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-style: italic;
+
+    color: #bd913d;
+}
+
+.daily-today {
+    margin-top: 18px;
+    padding: 7px 18px;
+
+    background: #211b13;
+    color: white;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.daily-events {
+    padding: 40px;
+}
+
+.daily-events h2 {
+    margin-top: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    color: #211b13;
+}
+
+.daily-events p {
+    font-size: 14px;
+    color: #897c68;
+}
+
+.daily-event {
+    padding: 16px;
+    margin-top: 12px;
+
+    background: #f1e5cf;
+    border-left: 3px solid #a45c37;
+
+    color: #955334;
+    font-size: 14px;
+}
+
+.daily-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-top: 24px;
+}
+
+@media (max-width: 650px) {
+    .daily-card {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-date-panel {
+        border-right: none;
+        border-bottom: 1px solid #d7ccb8;
+    }
+
+    .daily-events {
+        padding: 24px;
+    }
+}

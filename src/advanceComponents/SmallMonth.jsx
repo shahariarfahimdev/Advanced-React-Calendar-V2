@@ -1,44 +1,60 @@
-import { useNavigate } from "react-router-dom";
-import { generateMonthData } from "./DateUtils";
+import { Link } from "react-router-dom";
+
+import {
+    MONTHS,
+    generateMonthData
+} from "./DateUtils";
+
 import "./SmallMonth.css";
 
 export default function SmallMonth({ year, month }) {
-  const navigate = useNavigate();
+    const { allDays } = generateMonthData(year, month);
 
-  const { monthData, allDays } =
-    generateMonthData(year, month);
+    return (
+        <article className="small-month">
 
-  return (
-    <section className="month">
-      <div className="mhead">
-        <button
-          className="mname month-link"
-          onClick={() => navigate(`/BigMonth/${year}/${month}`)}
-        >
-          {monthData.name}
-        </button>
-      </div>
+            <Link
+                className="small-month-title"
+                to={`/BigMonth/${year}/${month}`}
+            >
+                {MONTHS[month]}
+            </Link>
 
-      <div className="dow">
-        {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => (
-          <div key={i}>{day}</div>
-        ))}
-      </div>
+            <div className="small-month-weekdays">
+                {["S", "M", "T", "W", "T", "F", "S"].map(
+                    (day, index) => (
+                        <span key={index}>{day}</span>
+                    )
+                )}
+            </div>
 
-      <div className="days">
-        {allDays.map(item => (
-          <span
-            key={item.date.toISOString()}
-            className={[
-              "d",
-              item.currentMonth && item.weekend ? "w" : "",
-              item.currentMonth && item.today ? "today" : ""
-            ].join(" ")}
-          >
-            {item.currentMonth ? item.day : ""}
-          </span>
-        ))}
-      </div>
-    </section>
-  );
+            <div className="small-month-grid">
+
+                {allDays.map(data => {
+                    if (!data.currentMonth) {
+                        return (
+                            <span key={data.date.getTime()} />
+                        );
+                    }
+
+                    return (
+                        <Link
+                            key={data.date.getTime()}
+                            to={`/BigDay/${year}/${month}/${data.day}`}
+                            className={[
+                                "small-day",
+                                data.weekend ? "small-weekend" : "",
+                                data.today ? "small-today" : ""
+                            ].filter(Boolean).join(" ")}
+                            title={data.today ? "Today" : data.holiday}
+                        >
+                            {data.day}
+                        </Link>
+                    );
+                })}
+
+            </div>
+
+        </article>
+    );
 }

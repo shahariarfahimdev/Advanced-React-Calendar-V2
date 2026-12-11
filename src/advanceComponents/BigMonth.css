@@ -1,123 +1,171 @@
-.monthly.wrap {
-  max-width: 1100px;
+.monthly-page {
+    width: min(1100px, 94%);
+    margin: 36px auto;
 }
 
-.monthly .card {
-  overflow: hidden;
-  background: #fcf8f0;
-  border: 1px solid #dfd4c3;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px #65432a15;
+.monthly-card {
+    background: #faf7ed;
+
+    border: 1px solid #d7ccb8;
+    border-radius: 9px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 25px rgba(90, 65, 30, 0.06);
 }
 
-.monthly .dow {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  background: #eee3d2;
-  color: #8b6b50;
-  font-size: 10px;
-  letter-spacing: 2px;
+.month-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    background: #eae2d0;
+    border-bottom: 1px solid #d7ccb8;
 }
 
-.monthly .dow div {
-  padding: 12px 0;
+.month-weekdays > div {
+    padding: 12px 4px;
+
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #857969;
 }
 
-.monthly .grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
-.monthly .cell {
-  position: relative;
-  min-height: 100px;
-  padding: 10px;
-  border-top: 1px solid #e4dbce;
-  border-right: 1px solid #e4dbce;
+.month-cell {
+    position: relative;
+
+    min-height: 88px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    border-right: 1px solid #d7ccb8;
+    border-bottom: 1px solid #d7ccb8;
+
+    color: #211b13;
+    background: #faf7ed;
+
+    text-decoration: none;
+
+    transition: background 0.15s;
 }
 
-.monthly .cell:nth-child(7n) {
-  border-right: none;
+.month-cell:nth-child(7n) {
+    border-right: none;
 }
 
-.monthly .cell.empty {
-  background: #f8f4ec;
+.month-cell:nth-last-child(-n+7) {
+    border-bottom: none;
 }
 
-.monthly .num {
-  display: inline-grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  font-weight: bold;
+.month-cell:not(.empty-cell):hover {
+    background: #efe3ce;
 }
 
-.monthly .weekend .num {
-  color: #a45c42;
+.empty-cell {
+    background: #f0ede3;
 }
 
-.monthly .big-today {
-  background: #f5e3d1;
+.day-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.monthly .big-today .num {
-  color: white;
-  background: black;
-  border-radius: 50%;
+.weekend-cell .day-number {
+    color: #a34f2d;
+}
+
+.today-cell {
+    background: #f1dfc4;
+}
+
+.today-cell .day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background: #211b13;
+    color: white;
+
+    border-radius: 50%;
 }
 
 .today-label {
-  position: absolute;
-  top: 16px;
-  right: 8px;
-  font-size: 8px;
-  letter-spacing: 1px;
+    position: absolute;
+
+    top: 17px;
+    right: 9px;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #a45c37;
 }
 
-.tag {
-  margin-top: 5px;
-  padding: 5px 7px;
-  background: #efdfd0;
-  border-radius: 5px;
-  font-size: 10px;
+.holiday-label {
+    margin-top: 8px;
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    color: #a45c37;
 }
 
-.t-civic {
-  background: #e2e4d2;
-}
+.monthly-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-.t-other {
-  background: #e9dede;
-}
+    gap: 12px;
+    margin-top: 14px;
 
-.t-big {
-  background: #b76b29;
-  color: white;
+    font-size: 10px;
+    color: #8b8070;
 }
 
 @media (max-width: 650px) {
-  .wrap {
-    padding: 15px;
-  }
+    .monthly-page {
+        margin: 20px auto;
+    }
 
-  .monthly .cell {
-    min-height: 75px;
-    padding: 4px;
-  }
+    .month-cell {
+        min-height: 65px;
+        padding: 5px;
+    }
 
-  .monthly .num {
-    font-size: 12px;
-  }
+    .day-number {
+        font-size: 12px;
+    }
 
-  .today-label {
-    display: none;
-  }
+    .month-weekdays > div {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
 
-  .tag {
-    font-size: 8px;
-    overflow-wrap: anywhere;
-  }
+    .today-label {
+        position: static;
+        margin-top: 3px;
+        font-size: 7px;
+    }
+
+    .holiday-label {
+        font-size: 8px;
+    }
+
+    .monthly-footer {
+        flex-wrap: wrap;
+    }
 }

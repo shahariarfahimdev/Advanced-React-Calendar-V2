@@ -1,76 +1,107 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { getNextMonth } from "./DateUtils";
+import {
+    Link,
+    useNavigate,
+    useParams
+} from "react-router-dom";
+
+import {
+    MONTHS,
+    generateMonthData
+} from "./DateUtils";
+
 import Header from "./Header";
+import MonthMenu from "./MonthMenu";
 import Day from "./Day";
+
 import "./BigMonth.css";
 
 export default function BigMonth() {
-  const navigate = useNavigate();
-  const params = useParams();
-  const now = new Date();
+    const params = useParams();
+    const navigate = useNavigate();
 
-  const result = getNextMonth({
-    year: Number(params.year ?? now.getFullYear()),
-    month: Number(params.month ?? now.getMonth())
-  });
+    const now = new Date();
 
-  const { monthData, allDays, year } = result;
+    const year = Number(params.year ?? now.getFullYear());
+    const month = Number(params.month ?? now.getMonth());
 
-  function changeMonth(amount) {
-    const next = getNextMonth({
-      year,
-      month: monthData.month + amount
-    });
-
-    navigate(
-      `/BigMonth/${next.year}/${next.date.getMonth()}`
+    const { monthData, allDays } = generateMonthData(
+        year,
+        month
     );
-  }
 
-  function selectDay(date) {
-    navigate(
-      `/BigDay/${date.getFullYear()}/${date.getMonth()}/${date.getDate()}`
-    );
-  }
+    const previous = new Date(year, month - 1, 1);
+    const next = new Date(year, month + 1, 1);
 
-  return (
-    <main className="wrap monthly">
-      <Header
-        title={monthData.name}
-        year={year}
-        month={monthData.month}
-        monthly
-        onPrevious={() => changeMonth(-1)}
-        onNext={() => changeMonth(1)}
-      />
+    function changeMonth(index) {
+        navigate(`/BigMonth/${year}/${index}`);
+    }
 
-      <section className="card">
-        <div className="dow">
-          {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(day => (
-            <div key={day}>{day}</div>
-          ))}
-        </div>
+    function goToday() {
+        const today = new Date();
 
-        <div className="grid">
-          {allDays.map(item => (
-            <Day
-              key={item.date.toISOString()}
-              item={item}
-              onSelect={selectDay}
+        navigate(
+            `/BigMonth/${today.getFullYear()}/${today.getMonth()}`
+        );
+    }
+
+    return (
+        <main className="monthly-page">
+
+            <Header
+                label={`MONTHLY CALENDAR | DEVELOPER: SHAHARIAR FAHIM | MONTH INDEX: ${month}`}
+                title={MONTHS[month]}
+                year={year}
+                previous={`/BigMonth/${previous.getFullYear()}/${previous.getMonth()}`}
+                next={`/BigMonth/${next.getFullYear()}/${next.getMonth()}`}
             />
-          ))}
-        </div>
-      </section>
 
-      <footer>
-        U.S. dates shown: {monthData.totalDays} days ·
-        {" "}{monthData.weekdays} weekdays ·
-        {" "}{monthData.weekendDays} weekend days
+            <MonthMenu
+                month={month}
+                onMonthChange={changeMonth}
+                onToday={goToday}
+            />
 
-        <Link className="year-link" to="/">
-          Full Year
-        </Link>
-      </footer>
-    </main>
-  );
+            <section className="monthly-card">
+
+                <div className="month-weekdays">
+                    {[
+                        "SUN", "MON", "TUE", "WED",
+                        "THU", "FRI", "SAT"
+                    ].map(day => (
+                        <div key={day}>{day}</div>
+                    ))}
+                </div>
+
+                <div className="month-grid">
+                    {allDays.map(data => (
+                        <Day
+                            key={data.date.getTime()}
+                            data={data}
+                        />
+                    ))}
+                </div>
+
+            </section>
+
+            <footer className="monthly-footer">
+
+                <span>
+                    U.S. dates shown: {monthData.daysInMonth} days
+                    {" · "}
+                    {monthData.weekdays} weekdays
+                    {" · "}
+                    {monthData.weekendDays} weekend days
+                </span>
+
+                <Link
+                    className="calendar-button"
+                    to={`/FullYear/${year}`}
+                >
+                    ← Full Year
+                </Link>
+
+            </footer>
+
+        </main>
+    );
 }
