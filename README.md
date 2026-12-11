@@ -3,13 +3,13 @@
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E)
 ![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF)
-![Version](https://img.shields.io/badge/Version-3.0.0-success)
+![Version](https://img.shields.io/badge/Version-2.0.0-success)
 
 An interactive, autumn-inspired React calendar developed by Shahariar Fahim for CST 3519 at CUNY City Tech.
 
 ## Live Application
 
-[Launch Advanced React Calendar V3](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
+[Launch Advanced React Calendar V2](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
 
 ## Features
 
@@ -74,8 +74,8 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 ## Version History
 
 - V1: Original calendar implementation
-- V2: Advanced React calendar
-- V3: Final enhanced calendar with Today navigation, MonthMenu and improved date handling
+- V2: Final enhanced React calendar
+
 
 [Original V1 Repository](https://github.com/shahariarfahimdev/Advanced-React-Calendar)
 
@@ -94,4 +94,5 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 Computer Systems Technology | Software Development
 
 [GitHub Profile](https://github.com/shahariarfahimdev)
+
 
