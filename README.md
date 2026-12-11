@@ -1,4 +1,4 @@
-﻿# Advanced React Calendar V3
+﻿# Advanced React Calendar V2
 
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E)
@@ -9,7 +9,7 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 
 ## Live Application
 
-[Launch Advanced React Calendar V3](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V3/)
+[Launch Advanced React Calendar V3](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
 
 ## Features
 
@@ -61,8 +61,8 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 
 ## Local Installation
 
-    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V3.git
-    cd Advanced-React-Calendar-V3
+    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
+    cd Advanced-React-Calendar-V2
     npm install
     npm run dev
 
@@ -94,3 +94,4 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 Computer Systems Technology | Software Development
 
 [GitHub Profile](https://github.com/shahariarfahimdev)
+
