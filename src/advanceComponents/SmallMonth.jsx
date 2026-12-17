@@ -1,4 +1,3 @@
-import { formatPremium } from "./PremiumUtils";
 import { Link } from "react-router-dom";
 
 import {
@@ -45,10 +44,9 @@ export default function SmallMonth({ year, month }) {
                             className={[
                                 "small-day",
                                 data.weekend ? "small-weekend" : "",
-                                data.today ? "small-today" : "",
-                                data.premium > 0 ? "small-premium" : ""
+                                data.today ? "small-today" : ""
                             ].filter(Boolean).join(" ")}
-                            title={[data.today ? "Today" : data.holiday, data.premium > 0 ? formatPremium(data.premium) : ""].filter(Boolean).join(" · ")}
+                            title={data.today ? "Today" : data.holiday}
                         >
                             {data.day}
                         </Link>

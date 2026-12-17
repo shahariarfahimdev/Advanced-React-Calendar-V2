@@ -7,7 +7,6 @@ import {
     isToday
 } from "./DateUtils";
 
-import { premiumForDate, formatPremium } from "./PremiumUtils";
 import Header from "./Header";
 import "./BigDay.css";
 
@@ -73,7 +72,6 @@ export default function BigDay() {
                 <div className="daily-events">
 
                     <h2>Events & Holidays</h2>
-                    <p>Premium: {formatPremium(premiumForDate(date))}</p>
 
                     {events.length > 0 ? (
                         events.map(event => (

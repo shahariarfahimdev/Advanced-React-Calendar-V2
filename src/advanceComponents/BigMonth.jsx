@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
     Link,
     useNavigate,
@@ -10,7 +9,6 @@ import {
     generateMonthData
 } from "./DateUtils";
 
-import { formatPremium } from "./PremiumUtils";
 import Header from "./Header";
 import MonthMenu from "./MonthMenu";
 import Day from "./Day";
@@ -23,21 +21,13 @@ export default function BigMonth() {
 
     const now = new Date();
 
-    const requestedYear = Number(params.year ?? now.getFullYear());
-    const requestedMonth = Number(params.month ?? now.getMonth());
-    const date = new Date(Number.isInteger(requestedYear) && requestedYear >= 100 && requestedYear <= 9999 ? requestedYear : now.getFullYear(), Number.isInteger(requestedMonth) && Math.abs(requestedMonth) < 1200 ? requestedMonth : now.getMonth(), 1);
-    const year = date.getFullYear();
-    const month = date.getMonth();
+    const year = Number(params.year ?? now.getFullYear());
+    const month = Number(params.month ?? now.getMonth());
 
     const { monthData, allDays } = generateMonthData(
         year,
         month
     );
-
-    useEffect(() => {
-        console.log({ $month: month, $eMonth: month + 1, mYear: year,
-            monthInfo: generateMonthData(year, month).monthData });
-    }, [year, month]);
 
     const previous = new Date(year, month - 1, 1);
     const next = new Date(year, month + 1, 1);
@@ -65,14 +55,11 @@ export default function BigMonth() {
                 next={`/BigMonth/${next.getFullYear()}/${next.getMonth()}`}
             />
 
-            <div className="month-controls">
-                <p className="calendar-quote">“Autumn is a second spring when every leaf is a flower.” — Albert Camus</p>
             <MonthMenu
                 month={month}
                 onMonthChange={changeMonth}
                 onToday={goToday}
             />
-            </div>
 
             <section className="monthly-card">
 
@@ -97,7 +84,6 @@ export default function BigMonth() {
             </section>
 
             <footer className="monthly-footer">
-                <strong className="premium-label">Premium total: {formatPremium(monthData.premiumTotal)}</strong>
 
                 <span>
                     U.S. dates shown: {monthData.daysInMonth} days

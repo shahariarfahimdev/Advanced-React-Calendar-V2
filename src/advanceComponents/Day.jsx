@@ -1,4 +1,3 @@
-import { formatPremium } from "./PremiumUtils";
 import { Link } from "react-router-dom";
 
 export default function Day({ data }) {
@@ -9,8 +8,7 @@ export default function Day({ data }) {
     const classes = [
         "month-cell",
         data.weekend ? "weekend-cell" : "",
-        data.today ? "today-cell" : "",
-        data.premium > 0 ? "premium-cell" : ""
+        data.today ? "today-cell" : ""
     ].filter(Boolean).join(" ");
 
     return (
@@ -28,7 +26,6 @@ export default function Day({ data }) {
                 </span>
             )}
 
-            {data.premium > 0 && <span className="premium-label">{formatPremium(data.premium)}</span>}
             {data.holiday && (
                 <span className="holiday-label">
                     {data.holiday}

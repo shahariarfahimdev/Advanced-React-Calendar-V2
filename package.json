@@ -1,7 +1,7 @@
 {
   "name": "advanced-react-calendar-v3",
   "private": true,
-  "version": "3.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,8 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
-    "test": "node --test tests/*.test.js"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -31,5 +30,5 @@
   },
   "author": "Shahariar Fahim",
   "description": "Autumn-themed interactive React calendar",
-  "homepage": "https://shahariarfahimdev.github.io/Advanced-React-Calendar-V3/"
+  "homepage": "https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/"
 }

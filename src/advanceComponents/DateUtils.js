@@ -1,5 +1,3 @@
-import { premiumForDate } from "./PremiumUtils.js";
-
 export const MONTHS = [
     "January", "February", "March",
     "April", "May", "June",
@@ -109,7 +107,6 @@ export function generateMonthData(
 
     let weekdays = 0;
     let weekendDays = 0;
-    let premiumTotal = 0;
 
     for (let i = 0; i < 42; i++) {
         const currentDate = new Date(
@@ -126,15 +123,12 @@ export function generateMonthData(
 
         const day = currentDate.getDate();
 
-        const premium = currentMonth ? premiumForDate(currentDate) : 0;
         if (currentMonth) {
-            premiumTotal += premium;
             weekend ? weekendDays++ : weekdays++;
         }
 
         allDays.push({
             date: currentDate,
-            premium,
             day,
             year: currentDate.getFullYear(),
             month: currentDate.getMonth(),
@@ -161,7 +155,6 @@ export function generateMonthData(
             firstDay,
             daysInMonth,
             totalDays: daysInMonth,
-            premiumTotal,
             weekdays,
             weekendDays
         },
@@ -178,7 +171,7 @@ export function getNextMonth(config = {}) {
 
     return generateMonthData(
         config.year ?? now.getFullYear(),
-        (config.month ?? now.getMonth()) + 1
+        config.month ?? now.getMonth()
     );
 }
 

@@ -1,15 +1,15 @@
-# Advanced React Calendar V3
+﻿# Advanced React Calendar V2
 
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E)
 ![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF)
-![Version](https://img.shields.io/badge/Version-3.0.0-success)
+![Version](https://img.shields.io/badge/Version-2.0.0-success)
 
 An interactive, autumn-inspired React calendar developed by Shahariar Fahim for CST 3519 at CUNY City Tech.
 
 ## Live Application
 
-[Launch Advanced React Calendar V3](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V3/)
+[Launch Advanced React Calendar V2](https://shahariarfahimdev.github.io/Advanced-React-Calendar-V2/)
 
 ## Features
 
@@ -61,8 +61,8 @@ An interactive, autumn-inspired React calendar developed by Shahariar Fahim for 
 
 ## Local Installation
 
-    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V3.git
-    cd Advanced-React-Calendar-V3
+    git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar-V2.git
+    cd Advanced-React-Calendar-V2
     npm install
     npm run dev
 
@@ -96,7 +96,3 @@ Computer Systems Technology | Software Development
 [GitHub Profile](https://github.com/shahariarfahimdev)
 
 
-
-## Premium data
-
-V3 integrates the supplied 891 premium records, highlights matching dates, and calculates monthly totals. Run `npm test` to verify reconciliation.
