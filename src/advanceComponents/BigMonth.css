@@ -169,3 +169,17 @@
         flex-wrap: wrap;
     }
 }
+/* V4: compact monthly layout, including a docked developer console. */
+.monthly-page { width:min(1100px,90%); margin:32px auto; }
+.monthly-page .calendar-header > .calendar-quote { display:none; }
+.monthly-page .calendar-heading h1 { font-size:clamp(28px,8vw,65px); gap:10px; }
+.monthly-page .calendar-heading { gap:8px; }
+.monthly-page .navigation-dot { color:#080808; font-size:clamp(18px,4vw,28px); }
+.month-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.1fr); align-items:end; gap:12px; margin:10px 0 18px; }
+.month-controls .calendar-quote { margin:0; text-align:center; font-size:10px; }
+.month-weekdays > div:first-child,.month-weekdays > div:last-child { color:#a45c37; }
+@media(max-width:850px) { .monthly-page { margin:26px auto; } .month-cell { min-height:76px; padding:8px; } .month-controls { grid-template-columns:1fr; } .month-controls .calendar-quote { grid-row:2; text-align:left; } }
+@media(max-width:480px) { .month-cell { min-height:55px; padding:4px; } .monthly-page .leaves { display:none; } }
+
+.premium-cell { background: #e4f3df; }
+.premium-label { color: #236b32; font-weight: 700; font-size: 11px; overflow-wrap: anywhere; }

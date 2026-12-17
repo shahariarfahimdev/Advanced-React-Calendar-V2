@@ -81,3 +81,5 @@
 .small-today:hover {
     background: #a45c37;
 }
+.small-premium { background: #25833b; color: white; }
+.small-premium.small-today { outline: 2px solid #211b13; }

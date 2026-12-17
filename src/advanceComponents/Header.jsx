@@ -41,9 +41,9 @@ export default function Header({
                 </h1>
 
                 <div className="leaves" aria-hidden="true">
-                    <span>✦</span>
-                    <span>♦</span>
-                    <span>♠</span>
+                    <span>🍁</span>
+                    <span>🍂</span>
+                    <span>🌳</span>
                 </div>
             </div>
 
